@@ -1,0 +1,23 @@
+from pydantic_settings import BaseSettings
+from functools import lru_cache
+
+
+class Settings(BaseSettings):
+    gemini_api_key: str = ""
+    qdrant_host: str = "localhost"
+    qdrant_port: int = 6333
+    collection_name: str = "knowledge_base"
+    chunk_size: int = 800
+    chunk_overlap: int = 150
+    top_k: int = 5
+    embedding_model: str = "models/text-embedding-004"
+    chat_model: str = "gemini-1.5-flash"
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
